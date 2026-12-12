@@ -10,6 +10,7 @@ It visits [books.toscrape.com](https://books.toscrape.com) (a practice website m
 |------|------------|
 | `scrape_books.py` | The program. Read it top to bottom: every step has comments. |
 | `scrape_photos.py` | Downloads the photos from a web page (default: the AP Tourism home page) into `output/photos`. |
+| `scrape_india_schools.py` | Collects freely licensed photos of government schools in India from Wikimedia Commons (with author and licence credits), and optionally school statistics from data.gov.in. |
 | `requirements.txt` | The list of Python libraries the program needs. |
 | `output/` | Created when you run the program. Holds `books.csv` and `avg_price_by_rating.png`. |
 
@@ -75,6 +76,32 @@ Open the new **`output`** folder:
 
 - `books.csv` opens in Excel and contains one row per book.
 - `avg_price_by_rating.png` is a bar chart of the average price for each star rating.
+
+---
+
+## Indian government school data and photos (`scrape_india_schools.py`)
+
+This script only uses sources that **allow reuse**:
+
+- **Photos: [Wikimedia Commons](https://commons.wikimedia.org/wiki/Category:Government_Schools_in_India).** Every photo has a free licence (such as CC BY-SA 4.0). The script uses Commons' official API, keeps only freely licensed photos, and saves `photo_credits.csv` with each photo's author and licence. If you share a photo, credit the author and licence.
+- **School statistics: [data.gov.in](https://data.gov.in)**, the Government of India's open data portal, published under the *Government Open Data License - India*. This part is optional and needs a free API key.
+
+**Run it:**
+
+```
+python scrape_india_schools.py
+```
+
+You get `output\india_schools\photos\` (30 photos) and `output\india_schools\photo_credits.csv`.
+
+**To also download school statistics from data.gov.in:**
+
+1. Sign up for free at <https://data.gov.in> and open **My Account**, where your **API key** is shown.
+2. Search the site for a school dataset, for example *"State/UT-wise Number of Schools"* (UDISE+ data).
+3. On the dataset's page, click the **API** button. The address shown contains the dataset ID, a long code like `xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx` after `/resource/`.
+4. Open `scrape_india_schools.py`, paste the key into `DATA_GOV_IN_API_KEY` and the ID into `DATA_GOV_IN_RESOURCE_ID`, and run it again. The data is saved as `data_gov_in_schools.csv`.
+
+To get photos of something else, change the category names in `COMMONS_CATEGORIES` at the top of the file (copy them from the Commons website).
 
 ---
 
