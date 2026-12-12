@@ -9,6 +9,7 @@ It visits [books.toscrape.com](https://books.toscrape.com) (a practice website m
 | File | What it is |
 |------|------------|
 | `scrape_books.py` | The program. Read it top to bottom: every step has comments. |
+| `scrape_photos.py` | Downloads the photos from a web page (default: the AP Tourism home page) into `output/photos`. |
 | `requirements.txt` | The list of Python libraries the program needs. |
 | `output/` | Created when you run the program. Holds `books.csv` and `avg_price_by_rating.png`. |
 
@@ -77,6 +78,41 @@ Open the new **`output`** folder:
 
 ---
 
+## Download photos from a web page (`scrape_photos.py`)
+
+This script downloads the photos from <https://tourism.ap.gov.in/home> (or any page you choose) into `output\photos`.
+
+**Why it opens a hidden browser:** many websites load their photos with JavaScript a moment *after* the page opens, and only when you scroll down to them. A plain download of the page would miss them. So this script uses **Playwright**, which opens a hidden Chrome window, scrolls to the bottom, and keeps every photo the browser loads.
+
+**One-time setup** (in Command Prompt, with `(venv)` showing):
+
+```
+pip install -r requirements.txt
+playwright install chromium
+```
+
+The second line downloads the hidden browser Playwright uses (about 150 MB).
+
+**Run it:**
+
+```
+python scrape_photos.py
+```
+
+Or for a different page:
+
+```
+python scrape_photos.py https://example.com/some-page
+```
+
+Then open the `output\photos` folder to see the pictures.
+
+**Tips:** tiny images like icons and logos are skipped. If photos are missing, lower `MIN_SIZE_KB` near the top of `scrape_photos.py`. If you get icons you don't want, raise it.
+
+> **Copyright:** photos on websites belong to their owners. Downloading them for learning or personal use is fine, but don't re-post, publish or sell them without permission.
+
+---
+
 ## Things to try next
 
 1. **Get all 1,000 books:** open `scrape_books.py` and change `MAX_PAGES = 5` to `MAX_PAGES = 50`.
@@ -94,6 +130,7 @@ Open the new **`output`** folder:
 | `'python' is not recognized` | Python isn't on PATH. Re-run the installer and tick **Add python.exe to PATH**. |
 | `No module named 'requests'` (or pandas, etc.) | Run `pip install -r requirements.txt` (with `(venv)` showing). |
 | `venv\Scripts\activate` gives a red error in PowerShell | Use **Command Prompt** (`cmd`) instead, or run `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` once in PowerShell. |
+| `Executable doesn't exist` when running `scrape_photos.py` | Run `playwright install chromium` once. |
 | Connection errors | Check your internet connection and that <https://books.toscrape.com> opens in your browser. |
 
 ## A note on scraping responsibly
