@@ -222,5 +222,6 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 
-# Results created by scrape_books.py
+# Results created by the scrapers and wellness agents
+data/
 output/
