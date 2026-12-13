@@ -57,6 +57,18 @@ def polite_get(url, params=None, headers=None, timeout=20):
     return resp
 
 
+def polite_post(url, data=None, json_body=None, headers=None, timeout=200):
+    """POST with our user agent, a pause, and one retry on 429/5xx."""
+    for attempt in range(2):
+        time.sleep(PAUSE_SECONDS)
+        resp = _session.post(url, data=data, json=json_body, headers=headers, timeout=timeout)
+        if resp.status_code in (429, 500, 502, 503, 504) and attempt == 0:
+            time.sleep(30)
+            continue
+        return resp
+    return resp
+
+
 def save_json(path, obj):
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(obj, indent=2, ensure_ascii=False), encoding="utf-8")

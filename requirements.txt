@@ -1,3 +1,4 @@
 requests>=2.31
+beautifulsoup4>=4.12  # reads centre websites (centers.py)
 pytrends>=4.9      # optional: Google Trends
 anthropic>=0.70    # optional: Claude audience summary
