@@ -222,6 +222,6 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 
-# Wellness agents output
+# Results created by the scrapers and wellness agents
 data/
 output/
