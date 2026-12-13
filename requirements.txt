@@ -1,0 +1,3 @@
+requests>=2.31
+pytrends>=4.9      # optional: Google Trends
+anthropic>=0.70    # optional: Claude audience summary
